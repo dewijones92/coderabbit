@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-GB
+tone_instructions: "Be brief and concrete. Flag real bugs, regressions, missing tests, and docs that no longer match the code. Skip style the linters already check. Never suggest adding code comments: these repositories forbid new ones."
+early_access: false
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  fail_commit_status: false
+  auto_review:
+    enabled: true
+    drafts: true
+    auto_pause_after_reviewed_commits: 0
+    base_branches:
+      - ".*"
+    ignore_usernames:
+      - "renovate[bot]"
+      - "dependabot[bot]"
+  path_filters:
+    - "!**/pnpm-lock.yaml"
+    - "!**/package-lock.json"
+    - "!gradle/wrapper/**"
+  path_instructions:
+    - path: "**/*{.test,.spec}.*"
+      instructions: >-
+        Check the test would fail if the behaviour broke: it asserts on the real outcome, not on a stand-in that always
+        passes, and uses no sleep where a condition can be awaited.
+    - path: "docs/adr/**"
+      instructions: >-
+        Decisions keep their text when they are reversed: the old one is marked superseded by the new one. Check the
+        decision matches the code in the same pull request.
+    - path: "**/*.md"
+      instructions: >-
+        Flag a command, file name, check name or behaviour that the code in this pull request contradicts. Do not comment
+        on prose style.
+    - path: ".github/workflows/**"
+      instructions: >-
+        Required checks are matched by job name, so flag a renamed job. Flag a secret reachable from a pull_request run,
+        and untrusted event text used in a run script other than through env. Workflows used from
+        dewijones92/semel-scriptum-ubique-valet follow its main branch on purpose.
+  tools:
+    detekt:
+      enabled: false
+    eslint:
+      enabled: false
+    biome:
+      enabled: false
+    oxc:
+      enabled: false
+    languagetool:
+      enabled: false
+    markdownlint:
+      enabled: false
+    vale:
+      enabled: false
+    shellcheck:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    gitleaks:
+      enabled: true
+    hadolint:
+      enabled: true
+    ruff:
+      enabled: true
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "CLAUDE.md"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+  learnings:
+    scope: local
