@@ -5,14 +5,14 @@ early_access: false
 
 reviews:
   profile: chill
-  high_level_summary: true
+  high_level_summary: false
   poem: false
-  review_status: true
+  review_status: false
   collapse_walkthrough: true
   sequence_diagrams: false
   fail_commit_status: false
   auto_review:
-    enabled: true
+    enabled: false
     drafts: true
     auto_pause_after_reviewed_commits: 0
     base_branches:
@@ -71,7 +71,7 @@ reviews:
       enabled: true
 
 chat:
-  auto_reply: true
+  auto_reply: false
 
 knowledge_base:
   code_guidelines:
